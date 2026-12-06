@@ -19,4 +19,5 @@ jobs:
           key: ${{ secrets.SSH_PRIVATE_KEY }}
           script: |
             cd /var/www/html
-            git pull origin main || (git init && git remote add origin https://github.com/Technocrat007/airus-site.git && git pull origin main --allow-unrelated-histories)
+            git reset --hard origin/main
+            git clean -fd
