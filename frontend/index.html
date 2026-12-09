@@ -1,419 +1,93 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="color-scheme" content="light dark">
+
+    <!-- SEO -->
     <title>АйРус — Смарт лайф</title>
-    <style>
-        :root {
-            --bg: #f5f5f5;
-            --text: #333;
-            --card: #fff;
-            --primary: #2563eb;
-            --primary-hover: #1d4ed8;
-            --border: #e5e7eb;
-            --shadow: 0 2px 8px rgba(0,0,0,0.1);
-        }
-        [data-theme="dark"] {
-            --bg: #1a1a1a;
-            --text: #e5e5e5;
-            --card: #2a2a2a;
-            --primary: #3b82f6;
-            --primary-hover: #2563eb;
-            --border: #404040;
-            --shadow: 0 2px 8px rgba(0,0,0,0.3);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: var(--bg);
-            color: var(--text);
-            transition: background 0.3s, color 0.3s;
-            line-height: 1.6;
-        }
+    <meta name="description" content="АйРус — экосистема приложений и сервисов, объединённых протоколом «Смарт лайф»: здоровье, счастье и финансы в единой системе на основе научного подхода.">
+    <meta name="keywords" content="АйРус, Айрус, смарт лайф, экосистема, здоровье, счастье, финансы, вектор, онлайн школа">
+    <link rel="canonical" href="https://ayrus.ru/">
+    <meta name="robots" content="index, follow">
 
-        header {
-            background: var(--card);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            border-bottom: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            position: sticky;
-            top: 0;
-            z-index: 100;
-        }
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-        .logo-icon {
-            width: 32px;
-            height: 32px;
-            background: var(--primary);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            font-size: 1.2rem;
-        }
-        .header-center {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-        }
-        .admin-toggle {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: 0.9rem;
-        }
-        .admin-toggle input {
-            cursor: pointer;
-            width: 18px;
-            height: 18px;
-        }
-        nav {
-            display: flex;
-            gap: 1.5rem;
-        }
-        nav a {
-            text-decoration: none;
-            color: var(--text);
-            font-weight: 500;
-            transition: color 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-        nav a:hover { color: var(--primary); }
-        .header-actions {
-            display: flex;
-            gap: 0.5rem;
-            align-items: center;
-        }
+    <!-- Open Graph -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="АйРус">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:title" content="АйРус — Смарт лайф">
+    <meta property="og:description" content="Протокол, объединяющий здоровье, счастье и финансы в единую систему через научный подход.">
+    <meta property="og:url" content="https://ayrus.ru/">
+    <meta property="og:image" content="https://ayrus.ru/og-cover.png">
+    <meta name="twitter:card" content="summary_large_image">
 
-        button {
-            background: var(--primary);
-            color: white;
-            border: none;
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.9rem;
-            font-weight: 500;
-            transition: background 0.2s;
-        }
-        button:hover { background: var(--primary-hover); }
-        button.secondary {
-            background: transparent;
-            color: var(--text);
-            border: 1px solid var(--border);
-        }
-        button.secondary:hover { background: var(--border); }
-        button.danger {
-            background: #dc2626;
-        }
-        button.danger:hover { background: #b91c1c; }
-        button.icon {
-            background: transparent;
-            color: var(--text);
-            border: none;
-            padding: 0.5rem;
-            font-size: 1.2rem;
-            cursor: pointer;
-            border-radius: 6px;
-        }
-        button.icon:hover { background: var(--border); }
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23E07A5F'/%3E%3Ctext x='16' y='22' font-family='Arial' font-size='17' font-weight='bold' fill='white' text-anchor='middle'%3E%D0%90%3C/text%3E%3C/svg%3E">
 
-        .container {
-            max-width: 900px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-        }
+    <!-- Шрифт Inter (с системным фолбэком) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" media="print" onload="this.media='all'">
 
-        .admin-section {
-            background: var(--card);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-            text-align: center;
-        }
-        .admin-section h2 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-        }
+    <link rel="stylesheet" href="styles.css">
 
-        .feed-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 1.5rem;
-        }
-        .feed-header h2 { margin: 0; }
+    <!-- Structured data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "АйРус",
+      "url": "https://ayrus.ru/",
+      "description": "Экосистема приложений и сервисов «Смарт лайф».",
+      "email": "hello@ayrus.ru"
+    }
+    </script>
 
-        section {
-            background: var(--card);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-        section h2 {
-            color: var(--primary);
-            margin-bottom: 1rem;
-            font-size: 1.5rem;
-        }
-        section p { margin-bottom: 1rem; }
-        section ul { padding-left: 1.5rem; }
-        section li { margin-bottom: 0.5rem; }
-
-        .ui-demo {
-            background: var(--card);
-            padding: 2rem;
-            margin-bottom: 1.5rem;
-            border-radius: 8px;
-            border: 1px solid var(--border);
-            box-shadow: var(--shadow);
-        }
-        .ui-demo h3 {
-            margin-bottom: 1rem;
-            color: var(--text);
-        }
-        .ui-list {
-            list-style: none;
-            padding: 0;
-        }
-        .ui-list li {
-            padding: 0.75rem;
-            border-bottom: 1px solid var(--border);
-        }
-        .ui-list li:last-child { border-bottom: none; }
-
-        .modal {
-            display: none;
-            position: fixed;
-            inset: 0;
-            background: rgba(0,0,0,0.5);
-            justify-content: center;
-            align-items: center;
-            z-index: 1000;
-        }
-        .modal.active { display: flex; }
-        .modal-content {
-            background: var(--card);
-            padding: 2rem;
-            border-radius: 12px;
-            width: 90%;
-            max-width: 450px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.3);
-        }
-        .modal-content h3 {
-            margin-top: 0;
-            margin-bottom: 1rem;
-        }
-        .modal-actions {
-            display: flex;
-            justify-content: flex-end;
-            gap: 0.5rem;
-            margin-top: 1.5rem;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 0.75rem;
-            margin: 0.5rem 0;
-            box-sizing: border-box;
-            background: var(--bg);
-            color: var(--text);
-            border: 1px solid var(--border);
-            border-radius: 6px;
-            font-size: 0.95rem;
-        }
-        input:focus, textarea:focus {
-            outline: none;
-            border-color: var(--primary);
-        }
-        textarea { resize: vertical; min-height: 100px; }
-
-        .hidden { display: none !important; }
-        .error { color: #dc2626; font-size: 0.9rem; margin: 0.5rem 0; }
-        .info { color: var(--primary); font-size: 0.9rem; margin: 0.5rem 0; }
-
-        footer {
-            background: var(--card);
-            padding: 1.5rem 2rem;
-            text-align: center;
-            border-top: 1px solid var(--border);
-            margin-top: 2rem;
-            opacity: 0.8;
-            font-size: 0.9rem;
-        }
-    </style>
+    <!-- Тема до отрисовки (без мигания) -->
+    <script>
+      (function () {
+        try {
+          var t = localStorage.getItem('ayrus.theme') ||
+                  (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
 </head>
 <body>
-    <header>
-        <div class="logo">
-            <div class="logo-icon">А</div>
-            АйРус
-        </div>
-        <div class="header-center">
-            <div class="admin-toggle">
-                <input type="checkbox" id="adminMode">
-                <label for="adminMode">Режим админа</label>
-            </div>
-            <button class="icon">⚙</button>
-        </div>
-        <nav>
-            <a href="#vector">◈ Вектор</a>
-            <a href="#school">✎ Онлайн школа</a>
-            <a href="#about">ⓘ О проекте</a>
-            <a href="#contacts">✉ Контакты</a>
-        </nav>
+    <a class="skip-link" href="#main">Перейти к содержимому</a>
+
+    <header class="site-header">
+        <a class="logo" href="#/" aria-label="АйРус — на главную">
+            <span class="logo-mark" aria-hidden="true">А</span>
+            <span>АйРус</span>
+        </a>
         <div class="header-actions">
-            <button class="icon" id="themeBtn">☾</button>
-            <button id="authBtn">Войти</button>
+            <button class="icon-btn" id="themeToggle" type="button" aria-label="Переключить тему"></button>
+            <div id="headerAuth"></div>
         </div>
     </header>
 
-    <div class="container">
-        <div class="admin-section hidden" id="adminSection">
-            <h2>Войти как админ</h2>
-        </div>
+    <div class="layout">
+        <aside class="sidebar" aria-label="Основная навигация">
+            <nav id="sidebarNav">
+                <ul class="nav-list"></ul>
+            </nav>
+        </aside>
 
-        <div class="feed-header">
-            <h2>Лента</h2>
-            <button id="newPostBtn" class="hidden">+ Новый пост</button>
-        </div>
-
-        <section id="vector">
-            <h2>◈ Вектор</h2>
-        </section>
-
-        <section id="school">
-            <h2>✎ Школа</h2>
-        </section>
-
-        <section id="about">
-            <h2>ⓘ О нас</h2>
-        </section>
-
-        <section id="contacts">
-            <h2>✉ Контакты</h2>
-        </section>
-
-        <div class="ui-demo">
-            <h3>Элементы интерфейса</h3>
-            <ul class="ui-list">
-                <li>Пункт 1</li>
-                <li>Пункт 2</li>
-                <li>Пункт 3</li>
-                <li>Пункт 4</li>
-            </ul>
-            <div class="modal-actions">
-                <button class="secondary">Отмена</button>
-                <button>Сохранить</button>
-            </div>
-        </div>
+        <main class="main" id="main"></main>
     </div>
 
-    <div id="loginModal" class="modal">
-        <div class="modal-content">
-            <h3>Вход в админку</h3>
-            <input placeholder="Логин">
-            <input type="password" placeholder="Пароль">
-            <p class="error">Неверный логин или пароль</p>
-            <p class="info">Демо-доступ: логин admin, пароль admin</p>
-            <div class="modal-actions">
-                <button class="secondary" onclick="closeModal('loginModal')">Отмена</button>
-                <button>Войти</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="postModal" class="modal">
-        <div class="modal-content">
-            <h3>Новый пост</h3>
-            <input placeholder="Заголовок">
-            <input placeholder="Тег">
-            <textarea placeholder="Текст"></textarea>
-            <input placeholder="URL изображения (опционально)">
-            <div class="modal-actions">
-                <button class="secondary" onclick="closeModal('postModal')">Отмена</button>
-                <button>Сохранить</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="deleteModal" class="modal">
-        <div class="modal-content">
-            <h3>Удалить пост?</h3>
-            <p>Действие необратимо. Пост будет удалён из ленты.</p>
-            <div class="modal-actions">
-                <button class="secondary" onclick="closeModal('deleteModal')">Отмена</button>
-                <button class="danger">Удалить</button>
-            </div>
-        </div>
-    </div>
-
-    <footer>
-        © 2026 АйРус. Все права защищены.
+    <footer class="site-footer">
+        © 2026 АйРус · Смарт лайф — наука для вашей жизни
     </footer>
 
-    <script>
-        const themeBtn = document.getElementById('themeBtn');
-        themeBtn.onclick = () => {
-            const isDark = document.body.getAttribute('data-theme') === 'dark';
-            document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-            localStorage.setItem('theme', isDark ? 'light' : 'dark');
-            themeBtn.textContent = isDark ? '☾' : '☀';
-        };
-        if (localStorage.getItem('theme') === 'dark') {
-            document.body.setAttribute('data-theme', 'dark');
-            themeBtn.textContent = '☀';
-        }
+    <nav class="mobile-nav" aria-label="Навигация">
+        <div class="mnav-inner" id="mobileNav"></div>
+    </nav>
 
-        const adminMode = document.getElementById('adminMode');
-        adminMode.onchange = () => {
-            const adminSection = document.getElementById('adminSection');
-            const newPostBtn = document.getElementById('newPostBtn');
-            if (adminMode.checked) {
-                adminSection.classList.remove('hidden');
-                newPostBtn.classList.remove('hidden');
-            } else {
-                adminSection.classList.add('hidden');
-                newPostBtn.classList.add('hidden');
-            }
-        };
+    <div id="modalRoot"></div>
 
-        function closeModal(id) {
-            document.getElementById(id).classList.remove('active');
-        }
-
-        document.getElementById('authBtn').onclick = () => {
-            document.getElementById('loginModal').classList.add('active');
-        };
-
-        document.getElementById('newPostBtn').onclick = () => {
-            document.getElementById('postModal').classList.add('active');
-        };
-
-        document.querySelectorAll('.modal').forEach(modal => {
-            modal.onclick = (e) => {
-                if (e.target === modal) {
-                    modal.classList.remove('active');
-                }
-            };
-        });
-    </script>
+    <script src="app.js"></script>
 </body>
 </html>
